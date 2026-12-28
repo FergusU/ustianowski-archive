@@ -123,7 +123,7 @@ const fam = s => String(s || "").replace(/ska$/, "ski").replace(/cka$/, "cki").r
 const ORDER = ["Full name","Born","Died","Buried","Father","Mother","Spouse","Spouses","Married","Children","Siblings","Half-siblings","Religion","Occupation","Naturalised British","Address","Addresses","Last address","Property","Relationship to Katherine","Relationship to Peter"];
 const LINKED = {Father:1,Mother:1,Spouse:1,Spouses:1,Children:1,Siblings:1,"Half-siblings":1};
 const ROOT = {id:"_family", name:"Peter and Katherine Ustianowski", father:{id:"peter-andrew-ustianowski"}, mother:{id:"katherine-ustianowski"}};
-const years = p => p.born_year || p.died_year ? `${p.born_year ?? "?"}–${p.died_year ?? (p.private ? "" : "?")}` : "";
+const years = p => p.born_year && p.died_year ? `${p.born_year}–${p.died_year}` : p.born_year ? `born ${p.born_year}` : p.died_year ? `died ${p.died_year}` : "";
 const link = (id, text) => ById[id] ? `<a href="#${esc(id)}">${text}</a>` : text;
 
 /* ---------- infobox value with names linked ---------- */
